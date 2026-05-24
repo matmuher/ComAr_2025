@@ -2,6 +2,10 @@
 
 Assumptions:
 + Power depends linearly from frequency
++ Power ~ C_den * U**2 * f
++ Perf ~ f * IPC
+
+Code for plots is in [script](ass1.py)
 
 ![plot](power_performance_plot.png)
 
@@ -17,7 +21,7 @@ Assumptions:
 + Instruction can wait only after decoding - as this is the only place with queue
 + To check for memory hazards it is needed to compare addresses. That can be done only after going through E1.
 In case of hazard instruciton should stall there. But as we do not have queue after E1, we can't compare addresses.
-+ What we can: after decoding check if addresses are equal. We do not need to compute address to say that sequentail __sw a0,-36(s0)__ and __lw a5,-36(s0)__ are working with the same memory location. So if addresses are the same - we do wait until precious memori operation is ready.
++ What we can: after decoding check if addresses are equal. We do not need to compute address to say that sequentail __sw a0,-36(s0)__ and __lw a5,-36(s0)__ are working with the same memory location. So if addresses are the same - we do wait until previous memori operation is ready.
 
 [Used trace](./instr.txt) :
 
@@ -51,6 +55,8 @@ There are many register and memory hazards in the trace, for more register-ish t
 
 Experiment:
 Replace 9 specialized IQs with 1 common IQ. Remain overall number of FU and IQ entries the same. 
+
+Patched gem5: https://github.com/matmuher/gem5
 
 Results for GAPBS benchmark:
 
